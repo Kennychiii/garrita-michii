@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel · Garrita Michii</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔑</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .admin { max-width: 760px; margin: 0 auto; padding: 20px 14px 60px; }
+  .admin h1 { font-family: var(--display); margin: 0 0 4px; }
+  .admin h2 { font-family: var(--display); margin: 28px 0 10px; font-size: 1.25rem; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .stat { background: #fff; border-radius: 18px; padding: 14px; box-shadow: 0 6px 0 var(--lavanda); }
+  .stat b { display: block; font-family: var(--display); font-size: 1.8rem; }
+  .box { background: #fff; border-radius: 18px; padding: 14px; box-shadow: 0 6px 0 var(--rosa); }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #f1e4ee; vertical-align: top; }
+  th { font-size: .8rem; opacity: .7; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .row input { flex: 1; min-width: 220px; font: inherit; padding: 10px 12px; border-radius: 12px; border: 3px solid var(--lavanda); }
+  .muted { opacity: .7; }
+  .ok { color: #2f8a5f; font-weight: 700; }
+</style>
+<script type="module" src="js/admin.js"></script>
+</head>
+<body>
+<main class="admin">
+  <h1>Panel secreto 🔑</h1>
+  <p id="msg" class="muted">Cargando…</p>
+  <div id="content" hidden>
+    <div class="stats">
+      <div class="stat">Fichas disponibles<b id="sTokens">–</b></div>
+      <div class="stat">Fichas usadas<b id="sUsed">–</b></div>
+      <div class="stat">Premios ganados<b id="sWins">–</b></div>
+      <div class="stat">Vales por cobrar<b id="sVales">–</b></div>
+    </div>
+    <h2>Su respuesta</h2>
+    <div class="box" id="answer"></div>
+    <h2>Video de la legendaria</h2>
+    <div class="box">
+      <p class="muted">Pega el link de YouTube (oculto) o de Google Drive. Ella solo lo verá el 24, con tu llave.</p>
+      <div class="row"><input id="video" type="url" placeholder="https://youtu.be/..." aria-label="Link del video"><button id="saveVideo" class="btn primary" type="button">Guardar video</button></div>
+      <p id="videoMsg"></p>
+    </div>
+    <h2>Premios que ha ganado</h2>
+    <div class="box"><table><thead><tr><th>Fecha</th><th>Premio</th><th>Cobrado</th></tr></thead><tbody id="wins"></tbody></table></div>
+    <h2>Últimos intentos</h2>
+    <div class="box"><table><thead><tr><th>Fecha</th><th>Resultado</th></tr></thead><tbody id="plays"></tbody></table></div>
+  </div>
+</main>
+</body>
+</html>

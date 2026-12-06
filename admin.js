@@ -38,6 +38,33 @@ async function load() {
   if (!s.plays.length) $('plays').append(el('tr', {}, el('td', { colspan: 2, class: 'muted', text: 'Aún no juega.' })));
 }
 
+// Botón para regalarle 3 fichas (se crea aquí para que solo haya que subir este archivo)
+async function addTokens() {
+  if (api.adminAddTokens) return api.adminAddTokens(k, 3);
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/admin_add_tokens`, { method: 'POST',
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_k: k, p_amount: 3 }) });
+  if (!res.ok) throw new Error('http');
+  return res.json();
+}
+{
+  const giftMsg = el('p', { id: 'giftMsg', role: 'status' });
+  const gift = el('button', { id: 'gift', class: 'btn primary', type: 'button', text: 'Regalarle 3 fichas 🎁' });
+  gift.onclick = async () => {
+    gift.disabled = true; giftMsg.textContent = '';
+    try {
+      const r = await addTokens();
+      giftMsg.textContent = r.ok ? `Listo ✅ Ahora tiene ${r.tokens} fichas. Las verá al abrir o volver a la página.` : 'No se pudo (link incorrecto).';
+      giftMsg.className = r.ok ? 'ok' : '';
+      await load();
+    } catch { giftMsg.textContent = 'No me pude conectar.'; }
+    setTimeout(() => { gift.disabled = false; }, 1500);
+  };
+  const box = el('div', { class: 'box', style: 'margin-top:14px' },
+    el('p', { class: 'muted', text: 'Cada clic le suma 3 fichas extra que no caducan.' }), gift, giftMsg);
+  document.querySelector('.stats').after(box);
+}
+
 $('saveVideo').onclick = async () => {
   const url = $('video').value.trim();
   $('videoMsg').textContent = '';
